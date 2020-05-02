@@ -1,7 +1,5 @@
 A common question may be how to try this out without conflicting with `coc-metals`. That's a valid concern, and one that I also have since I maintain both. I don't want to have to disable and enable all the time. The following is what I do to allow me to have both exist and to simply choose which I'm using by how I start nvim.
 
-## Aliases
-
 Firstly, depending on what I'm using, I start nvim in different ways using aliases. I have the following:
 
 ```sh
