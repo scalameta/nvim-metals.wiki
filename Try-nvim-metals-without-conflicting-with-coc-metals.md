@@ -9,7 +9,7 @@ alias vn="nvim --cmd 'let vnative=1'"
 Then in my plug file I have the following:
 
 ```vim
-if exists("vnative") && has("nvim)
+if exists("vnative") && has("nvim")
   Plug 'neovim/nvim-lsp'
   Plug 'ckipp01/nvim-metals'
   Plug 'haorenW1025/completion-nvim'
