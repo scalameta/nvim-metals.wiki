@@ -1,6 +1,6 @@
 These settings are a work in progress for using https://scalameta.org/metals with the built-in LSP support of Nvim. They are also meant to serve as an example of what a setup can look like. They aren't necessarily meant to be copied verbatim, but rather referenced, improved, tweaked, etc.
 
-Some of the examples also assume that you a few other plugins installed to show you how to utilize some of the other common plugins in the ecosystem. More than likely you'll want to use these as some of the Nvim LSP internal implementations for things like diagnostics and completions are a bit unpolished, especially if you're coming from other LSP implementations, like coc.nvim.
+Some of the examples also assume that you a few other plugins installed to show you how to utilize some of the other common plugins in the ecosystem. More than likely you'll want to use these as some of the Nvim LSP internal implementations for things like completions are a bit unpolished, especially if you're coming from other LSP implementations, like coc.nvim.
 
 **Also ensure that you have Nvim nightly installed. The latest stable release does not yet have built-in LSP support.**
 
@@ -8,7 +8,6 @@ Here are a few other plugins that you'll often see paired with LSP configs for N
 
 * https://github.com/neovim/nvim-lspconfig (automated installation and basic setup info)
 * https://github.com/nvim-lua/completion-nvim (completions much like your familiar to with other LSP clients)
-* https://github.com/nvim-lua/diagnostic-nvim (a bit more sensible diagnostics than what ships by default)
 * https://github.com/nvim-lua/telescope.nvim (offers a more interactive find references and workspace symbols)
 
 ```vim
@@ -27,6 +26,10 @@ nnoremap <silent> <leader>rn  <cmd>lua vim.lsp.buf.rename()<CR>
 nnoremap <silent> <leader>f   <cmd>lua vim.lsp.buf.formatting()<CR>
 nnoremap <silent> <leader>ca  <cmd>lua vim.lsp.buf.code_action()<CR>
 nnoremap <silent> <leader>ws  <cmd>lua require 'metals.decoration'.show_hover_message()<CR>
+nnoremap <silent> [c          <cmd>lua vim.lsp.diagnostic.goto_prev { wrap = false }<CR>
+nnoremap <silent> ]c          <cmd>lua vim.lsp.diagnostic.goto_next { wrap = false }<CR>
+nnoremap <silent> <space>d    <cmd>lua vim.lsp.diagnostic.set_loclist()<CR>
+
 
 "-----------------------------------------------------------------------------
 " nvim-lsp Settings
@@ -48,7 +51,6 @@ let g:metals_decoration_color = 'Conceal'
 
   M.on_attach = function()
       " Note that both of these are for external plugins
-      require'diagnostic'.on_attach()
       require'completion'.on_attach()
       setup.auto_commands()
     end
@@ -86,18 +88,6 @@ EOF
 " Use <Tab> and <S-Tab> to navigate through popup menu
 inoremap <expr> <Tab>   pumvisible() ? "\<C-n>" : "\<Tab>"
 inoremap <expr> <S-Tab> pumvisible() ? "\<C-p>" : "\<S-Tab>"
-
-"-----------------------------------------------------------------------------
-" diagnostic-nvim settings
-"-----------------------------------------------------------------------------
-" This is disabled by default. I'm still unsure if I like this on
-let g:diagnostic_enable_virtual_text = 1
-" Again edit this to your liking
-let g:diagnostic_virtual_text_prefix = ' '
-
-nnoremap <silent> [c          :NextDiagnostic<CR>
-nnoremap <silent> ]c          :PrevDiagnostic<CR>
-nnoremap <silent> go          :OpenDiagnostic<CR>
 
 "-----------------------------------------------------------------------------
 " Helpful general settings, I recommend making sure these are set
