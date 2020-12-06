@@ -41,13 +41,13 @@ let g:metals_server_version = '0.9.4+18-744ffa6f-SNAPSHOT'
 let g:metals_decoration_color = 'Conceal'
 
 "-----------------------------------------------------------------------------
-" lua callbacks
+" lua handlers
 "-----------------------------------------------------------------------------
 :lua << EOF
-  local nvim_lsp = require'nvim_lsp'
-  local metals   = require'metals'
-  local setup    = require'metals.setup'
-  local M        = {}
+  local lspconfig = require'lspconfig'
+  local metals    = require'metals'
+  local setup     = require'metals.setup'
+  local M         = {}
 
   M.on_attach = function()
       " Note that both of these are for external plugins
@@ -55,7 +55,7 @@ let g:metals_decoration_color = 'Conceal'
       setup.auto_commands()
     end
 
-  nvim_lsp.metals.setup{
+  lspconfig.metals.setup{
     on_attach    = M.on_attach;
     root_dir     = metals.root_pattern("build.sbt", "build.sc", ".git");
     init_options = {
@@ -69,7 +69,7 @@ let g:metals_decoration_color = 'Conceal'
       didFocusProvider             = true;
     };
 
-    callbacks = {
+    handlers = {
       ["textDocument/hover"]          = metals['textDocument/hover'];
       ["metals/status"]               = metals['metals/status'];
       ["metals/inputBox"]             = metals['metals/inputBox'];
